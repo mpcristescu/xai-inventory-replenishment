@@ -1,0 +1,172 @@
+{
+  "inventory_analysis": {
+    "audit": {
+      "panel_rows": 653999,
+      "products": 484,
+      "snapshot_files": {
+        "MARFURI": 1680,
+        "MATERII": 1680
+      },
+      "continuity": [
+        {
+          "inventory_class": "MARFURI",
+          "continuity_compared": 189422,
+          "continuity_breaks": 5,
+          "median_abs_gap": 0.0
+        },
+        {
+          "inventory_class": "MATERII",
+          "continuity_compared": 464093,
+          "continuity_breaks": 200,
+          "median_abs_gap": 0.0
+        }
+      ]
+    },
+    "state_profile": [
+      {
+        "inventory_class": "MARFURI",
+        "state": "Negative",
+        "share": 0.03146165181049265,
+        "ci_low": 0.014322698576574559,
+        "ci_high": 0.051636732422884565
+      },
+      {
+        "inventory_class": "MARFURI",
+        "state": "Zero",
+        "share": 0.4710100863124815,
+        "ci_low": 0.400765313801951,
+        "ci_high": 0.5395173895382148
+      },
+      {
+        "inventory_class": "MARFURI",
+        "state": "Positive",
+        "share": 0.4975282618770258,
+        "ci_low": 0.42462511258643093,
+        "ci_high": 0.5654550858402324
+      },
+      {
+        "inventory_class": "MATERII",
+        "state": "Negative",
+        "share": 0.05887084729808932,
+        "ci_low": 0.04791291782499266,
+        "ci_high": 0.07086638314907406
+      },
+      {
+        "inventory_class": "MATERII",
+        "state": "Zero",
+        "share": 0.34788471937176985,
+        "ci_low": 0.30319193582756515,
+        "ci_high": 0.38902214302256793
+      },
+      {
+        "inventory_class": "MATERII",
+        "state": "Positive",
+        "share": 0.5932444333301409,
+        "ci_low": 0.5528250166439288,
+        "ci_high": 0.635915165266964
+      }
+    ],
+    "episodes": {
+      "count": 3002,
+      "uncensored": 2973
+    },
+    "models": {
+      "receipt_model_n": 120000,
+      "receipt_auc": 0.7833895452421328,
+      "receipt_average_precision": 0.1207031572914003,
+      "negative_model_n": 120000
+    },
+    "archetypes": {
+      "k": 3,
+      "silhouette": 0.5087909552573776,
+      "calinski_harabasz": 86.11678125684217,
+      "features": [
+        "receipt_share",
+        "receipt_interval_median",
+        "receipt_interval_cv",
+        "lot_to_issue",
+        "pre_receipt_stock_proxy",
+        "receipt_after_nonpositive",
+        "negative_share",
+        "median_recovery",
+        "issue_intermittency",
+        "issue_cv",
+        "positive_coverage"
+      ]
+    },
+    "policy_products": 219
+  },
+  "machine_learning_analysis": {
+    "split": {
+      "training": "2021-12-01 to 2025-06-30",
+      "validation": "2025-07-01 to 2025-12-31",
+      "holdout": "2026-01-01 to 2026-07-07"
+    },
+    "features": [
+      "lag_end_stock_1",
+      "lag_end_stock_7",
+      "lag_receipts_1",
+      "issues_ma_7",
+      "issues_ma_28",
+      "issues_sd_28",
+      "intermittency_28",
+      "rolling_negative_days_28",
+      "rolling_receipt_count_28",
+      "days_since_last_receipt",
+      "days_since_last_issue",
+      "weekday",
+      "month",
+      "raw_material"
+    ],
+    "models": [
+      "Logistic regression",
+      "Random forest"
+    ],
+    "holdout_event_prevalence": 0.03128651174866935,
+    "best_by_average_precision": "Random forest",
+    "best_holdout_average_precision": 0.2597230231287754,
+    "best_holdout_roc_auc": 0.9009625087997721,
+    "top_permutation_features": [
+      {
+        "feature": "issues_ma_7",
+        "importance_mean": 0.09377077316747588,
+        "importance_sd": 0.004964679368127598
+      },
+      {
+        "feature": "weekday",
+        "importance_mean": 0.07311753049796893,
+        "importance_sd": 0.005752087511032837
+      },
+      {
+        "feature": "issues_ma_28",
+        "importance_mean": 0.060520309385795036,
+        "importance_sd": 0.00598042941495989
+      },
+      {
+        "feature": "lag_end_stock_1",
+        "importance_mean": 0.05987804195903234,
+        "importance_sd": 0.0007864593083610156
+      },
+      {
+        "feature": "days_since_last_issue",
+        "importance_mean": 0.05316197185619768,
+        "importance_sd": 0.002307121767213693
+      },
+      {
+        "feature": "issues_sd_28",
+        "importance_mean": 0.05195526646588647,
+        "importance_sd": 0.00410020113313126
+      },
+      {
+        "feature": "intermittency_28",
+        "importance_mean": 0.03656407458685607,
+        "importance_sd": 0.0033851323290312553
+      },
+      {
+        "feature": "days_since_last_receipt",
+        "importance_mean": 0.033044682365489304,
+        "importance_sd": 0.010421085232354611
+      }
+    ]
+  }
+}

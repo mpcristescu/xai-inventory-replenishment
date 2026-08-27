@@ -1,0 +1,4 @@
+check,MARFURI_share,MATERII_share,assessment
+negative-state threshold 1e-06,0.026030952305598633,0.06433011711457591,stable
+negative-state threshold 0.001,0.026030952305598633,0.06433011711457591,stable
+negative-state threshold 0.01,0.026030952305598633,0.06391669555593357,stable
